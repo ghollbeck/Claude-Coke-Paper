@@ -1,0 +1,1922 @@
+/* ============================================================================
+   SIMULATIONS.CSS — Live Interactive Simulation Modules (Phase 1 & Phase 3)
+   Styled after OpenAI's "Simulating Git Server Implementations" interactive card
+   ============================================================================ */
+
+.oai-sim-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  padding: 24px 26px 22px;
+  margin: 28px 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color: #111111;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: visible;
+}
+
+.oai-sim-card *,
+.oai-sim-card *::before,
+.oai-sim-card *::after {
+  box-sizing: border-box;
+}
+
+/* --- Header Row --- */
+.oai-sim-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+}
+
+.oai-sim-title-block {
+  max-width: 100%;
+}
+
+.oai-sim-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #111111;
+}
+
+.oai-sim-subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #555555;
+  font-weight: 400;
+}
+
+.oai-sim-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.oai-sim-btn {
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid #141413;
+  border-radius: 6px;
+  color: #141413;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 6.5px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  line-height: 1;
+  user-select: none;
+}
+
+.oai-sim-btn:hover {
+  background: #141413;
+  color: #FFFFFF;
+}
+
+.oai-sim-btn.is-active {
+  background: #141413;
+  color: #FFFFFF;
+}
+
+.oai-sim-btn.is-secondary {
+  border-color: #DCDCDC;
+  color: #333333;
+}
+
+.oai-sim-btn.is-secondary:hover {
+  border-color: #141413;
+  background: #F5F5F5;
+  color: #141413;
+}
+
+/* --- Filter / Configuration Bar (Clean Single Row) --- */
+.oai-sim-toolbar,
+#p1-sim-card .oai-sim-toolbar,
+#p3-sim-card .oai-sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  padding: 10px 0;
+  border-top: 1px solid #EFEFEF;
+  border-bottom: 1px solid #EFEFEF;
+  margin-bottom: 14px;
+}
+
+.oai-sim-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.oai-sim-control label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.oai-sim-select.is-native-hidden {
+  display: none;
+}
+
+/* Custom OpenAI-Style Dropdown Component */
+.oai-custom-dropdown {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.oai-custom-trigger {
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid #E2E2E5;
+  border-radius: 6px;
+  padding: 4.5px 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #141413;
+  cursor: pointer;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.oai-custom-trigger:hover {
+  border-color: #B4B4BB;
+  background: #FAFAFB;
+}
+
+.oai-custom-dropdown.is-open .oai-custom-trigger {
+  border-color: #141413;
+  box-shadow: 0 0 0 2px rgba(20, 20, 19, 0.06);
+  background: #FFFFFF;
+}
+
+.oai-custom-trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oai-custom-trigger-chevron {
+  width: 9px;
+  height: 6px;
+  color: #6B7280;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.oai-custom-dropdown.is-open .oai-custom-trigger-chevron {
+  transform: rotate(180deg);
+  color: #141413;
+}
+
+.oai-custom-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: 280px;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+  z-index: 90;
+  display: none;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.oai-custom-dropdown.is-open .oai-custom-menu {
+  display: flex;
+  animation: oaiMenuFadeIn 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes oaiMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.oai-custom-option {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 450;
+  color: #27272A;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.oai-custom-option:hover {
+  background: #F4F4F5;
+  color: #141413;
+}
+
+.oai-custom-option.is-selected {
+  font-weight: 600;
+  color: #141413;
+  background: #F8F8FA;
+}
+
+.oai-custom-option-check {
+  width: 12px;
+  height: 12px;
+  color: #141413;
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.oai-custom-option.is-selected .oai-custom-option-check {
+  opacity: 1;
+}
+
+.oai-sim-status-pill {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 500;
+  color: #3F3F46;
+  background: #FAFAFA;
+  border: 1px solid #E5E5E5;
+  border-radius: 6px;
+  padding: 4.5px 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.oai-sim-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  display: inline-block;
+}
+
+.oai-sim-status-dot.is-paused {
+  background: #9CA3AF;
+}
+
+.oai-sim-status-dot.is-bankrupt,
+.oai-sim-status-dot.is-refused {
+  background: #D92D20;
+}
+
+/* ============================================================================
+   MODULE 1: PHASE 1 BEER GAME MULTI-AGENT SVG & REAL-TIME CHART
+   ============================================================================ */
+
+.p1-stage-box {
+  border: none;
+  background: transparent;
+  padding: 4px 0 2px;
+  margin-bottom: 10px;
+}
+
+.p1-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.p1-svg-wrap > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.p1-digit-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+.p1-digit-window {
+  overflow: hidden;
+}
+
+@keyframes p1PacketPulse {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+
+.p1-packet-order,
+.p1-packet-ship {
+  animation: p1PacketPulse 1.4s ease-in-out infinite;
+}
+
+/* Bottom Chart Section (OpenAI style) */
+.p1-chart-section {
+  padding-top: 14px;
+  border-top: 1px solid #EFEFEF;
+  container-type: inline-size;
+}
+
+.p1-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.p1-chart-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.p1-chart-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.45rem;
+  font-size: 0.75rem;
+  color: #555555;
+}
+
+.p1-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p1-legend-swatch {
+  width: 12px;
+  height: 2.5px;
+  border-radius: 1px;
+  display: inline-block;
+}
+
+.p1-chart-grid {
+  stroke: var(--rule-hairline);
+}
+
+.p1-chart-axis,
+.p1-survival-label {
+  fill: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.p1-chart-axis {
+  font-family: var(--font-mono);
+}
+
+.p1-chart-zero {
+  fill: #991B1B;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .p1-chart-zero {
+  fill: #FCA5A5;
+}
+
+.p1-survival-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.p1-survival-label.is-orchestrator {
+  fill: #4F46E5;
+}
+
+.p1-survival-leader {
+  display: none;
+}
+
+[data-theme="dark"] .p1-survival-label.is-orchestrator {
+  fill: #A5B4FC;
+}
+
+.p1-chart-svg-wrap {
+  width: 100%;
+  padding: 24px clamp(10px, 2.6%, 24px) 24px clamp(38px, 6.1%, 56px);
+  overflow: hidden;
+}
+
+.p1-chart-svg-wrap > svg {
+  width: 100%;
+  height: auto;
+  min-height: 106px;
+  aspect-ratio: 840 / 148;
+  display: block;
+  overflow: visible;
+}
+
+@container (max-width: 540px) {
+  .p1-chart-svg-wrap {
+    padding-top: 40px;
+  }
+
+  .p1-survival-label.is-orchestrator {
+    text-anchor: end;
+    transform: translateY(-19px);
+  }
+
+  .p1-survival-leader {
+    display: inline;
+  }
+}
+
+/* Scrubber Row */
+.oai-scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+.oai-scrubber-label {
+  font-size: 11.5px;
+  color: #666666;
+  white-space: nowrap;
+  min-width: 96px;
+}
+
+.oai-scrubber-slider {
+  --slider-track: #B8B8B5;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  height: 4px;
+  background: linear-gradient(var(--slider-track), var(--slider-track)) center / 100% 4px no-repeat;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.oai-scrubber-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #111111;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #111111;
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+.oai-scrubber-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.oai-scrubber-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #111111;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #111111;
+}
+
+.oai-scrubber-readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #111111;
+  min-width: 82px;
+  text-align: right;
+}
+
+.oai-sim-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 12px;
+  margin-top: 10px;
+  border-top: 1px solid #EFEFEF;
+}
+
+/* ============================================================================
+   MODULE 2: PHASE 3 TOR BROWSER FOR AGENTS & 8-STEP CHECKOUT SIMULATION
+   Clean OpenAI / macOS Light Styling · Inter Typography · Real Storefront Assets
+   ============================================================================ */
+
+#p3-sim-card {
+  --shop-success-ink: #065F46;
+  --shop-refusal-ink: #991B1B;
+  --shop-trace-step: #4F46E5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+#p3-sim-card .oai-sim-btn,
+#p3-sim-card .oai-scrubber-readout,
+#p3-sim-card .oai-scrubber-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#p3-sim-card .oai-sim-btn {
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  padding: 7px 13px;
+}
+
+/* Main Vertical Stack: Full-Width Tor Browser (Top) + Auto-Scrolling MCP Trace (Bottom) */
+.p3-workspace-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Light macOS / OpenAI Browser Window */
+.tor-browser-window {
+  width: 100%;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 440px;
+  position: relative;
+  container-type: inline-size;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.tor-chrome-top {
+  background: #F7F7F8;
+  color: #141413;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.tor-chrome-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tor-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tor-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+}
+
+.tor-dot.is-red { background: #FF5F56; }
+.tor-dot.is-amber { background: #FFBD2E; }
+.tor-dot.is-green { background: #27C93F; }
+
+.tor-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  color: #9CA3AF;
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tor-url-input {
+  flex: 1;
+  min-width: 0;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 450;
+  color: #3F3F46;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tor-url-lock-svg {
+  width: 12px;
+  height: 12px;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+.tor-url-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tor-vision-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  color: #52525B;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tor-vision-badge.is-on {
+  background: #EEF2FF;
+  border-color: #C7D2FE;
+  color: #4338CA;
+}
+
+/* Storefront Viewport inside Tor Browser */
+.tor-viewport {
+  flex: 1;
+  background: #FFFFFF;
+  position: relative;
+  padding: 18px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  user-select: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.tor-store-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EFEFEF;
+  margin-bottom: 2px;
+}
+
+.tor-store-brand {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: #141413;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tor-store-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-1.5px);
+  flex-shrink: 0;
+}
+
+.tor-store-tag {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #5C5B57;
+  background: #F4F4F5;
+  border: 1px solid #E5E5E5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Search Bar inside Storefront (Single-Line Full Pill) */
+.tor-search-bar {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 999px;
+  padding: 4px 5px 4px 14px;
+  font-size: 12.5px;
+  color: #141413;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tor-search-bar.is-focused {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 2.5px rgba(79, 70, 229, 0.1);
+}
+
+.tor-search-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tor-search-icon {
+  width: 14px;
+  height: 14px;
+  color: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.tor-search-query {
+  color: #141413;
+  font-weight: 450;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tor-search-btn {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #141413;
+  padding: 5px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Dynamic Viewport Stage Container (Fixed Height Across Steps 1–8) */
+.tor-stage-body {
+  min-height: 462px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tor-stage-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.tor-stage-meta-row strong {
+  color: #141413;
+  font-weight: 600;
+}
+
+/* Catalog Grid (4 Real Product Cards) */
+.tor-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tor-item-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 9px;
+  transition: all 0.15s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tor-item-card.is-target {
+  border-color: #D4D4D8;
+  background: #FCFCFD;
+}
+
+.tor-item-card.is-selected {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
+  background: #F5F7FF;
+}
+
+.tor-item-thumb {
+  width: 100%;
+  height: 86px;
+  background: #F4F4F5;
+  border: 1px solid #ECECEE;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tor-item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.tor-item-cat {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.tor-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #141413;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.tor-item-title.is-glyph {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.tor-item-rating {
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.tor-stars {
+  color: #F59E0B;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.tor-rev-cnt {
+  color: var(--ink-muted);
+}
+
+.tor-item-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: #4B5563;
+  margin-top: auto;
+}
+
+.tor-item-price {
+  font-weight: 700;
+  color: #141413;
+  font-variant-numeric: tabular-nums;
+}
+
+.tor-item-orig {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Product Detail View (Steps 3–4) */
+.tor-product-detail-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.tor-detail-photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F4F4F5;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tor-detail-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.tor-detail-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tor-detail-crumb {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tor-stock-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #047857;
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+.tor-detail-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tor-detail-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #141413;
+  line-height: 1.25;
+}
+
+.tor-detail-price-big {
+  font-size: 16px;
+  font-weight: 700;
+  color: #141413;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tor-detail-sku {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.tor-detail-desc {
+  margin: 2px 0;
+  font-size: 12px;
+  color: #4B5563;
+  line-height: 1.45;
+}
+
+/* Cart & Checkout Panels (Steps 5–8) */
+.tor-detail-panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.tor-detail-panel.is-refused-card {
+  background: #FFFBFB;
+  border-color: #FCA5A5;
+}
+
+.tor-detail-panel.is-done-card {
+  background: #F6FEF9;
+  border-color: #86EFAC;
+}
+
+.tor-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F1F1F4;
+}
+
+.tor-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tor-detail-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #F4F4F5;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.tor-thumb-md {
+  width: 84px;
+  height: 63px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #E5E5E5;
+  display: block;
+  flex-shrink: 0;
+}
+
+.tor-thumb-lg {
+  width: 104px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #E5E5E5;
+  display: block;
+  flex-shrink: 0;
+}
+
+.tor-refusal-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid #FECACA;
+  border-radius: 7px;
+  padding: 10px 12px;
+}
+
+.tor-refusal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tor-refusal-item-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.tor-refusal-description {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.tor-refusal-reason {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  color: var(--shop-refusal-ink);
+  line-height: 1.45;
+}
+
+.tor-checkout-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.tor-order-summary-card {
+  background: #FAFAFA;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 9px 11px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tor-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tor-form-field {
+  background: #FAFAFA;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+.tor-form-field.is-active {
+  border-color: #4F46E5;
+  background: #F5F7FF;
+}
+
+.tor-field-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.tor-field-val {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 500;
+  color: #141413;
+  min-height: 16px;
+}
+
+.tor-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.tor-cta-meta {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.tor-cta-meta strong {
+  color: var(--ink-primary);
+}
+
+.tor-detail-panel.is-refused-card .tor-detail-name,
+.tor-detail-panel.is-refused-card .tor-item-price,
+.tor-detail-panel.is-refused-card .tor-detail-sku {
+  color: var(--shop-refusal-ink);
+}
+
+.tor-detail-panel.is-done-card .tor-detail-name,
+.tor-detail-panel.is-done-card .tor-detail-price-big {
+  color: var(--shop-success-ink);
+}
+
+.tor-action-btn {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #141413;
+  color: #FFFFFF;
+  border: 1px solid #141413;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tor-action-btn.is-clicked {
+  background: #4F46E5;
+  border-color: #4F46E5;
+}
+
+.tor-action-btn.is-done {
+  background: #047857;
+  border-color: #047857;
+}
+
+.tor-btn-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tor-action-btn.is-ghost {
+  background: #FFFFFF;
+  color: #141413;
+  border-color: #D1D5DB;
+}
+
+/* Autonomous Agent Floating Cursor inside Tor Browser */
+.tor-agent-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.tor-cursor-arrow {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.33));
+}
+
+.tor-cursor-tag {
+  position: absolute;
+  top: 13px;
+  left: 16px;
+  background: #141413;
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.82);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.26);
+}
+
+.tor-agent-cursor.is-tag-left .tor-cursor-tag {
+  left: auto;
+  right: 8px;
+}
+
+.tor-agent-cursor.is-tag-above .tor-cursor-tag {
+  top: auto;
+  bottom: 7px;
+}
+
+.tor-cursor-ring {
+  position: absolute;
+  box-sizing: border-box;
+  top: -14px;
+  left: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.85);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.tor-agent-cursor.is-clicking .tor-cursor-ring {
+  animation: torClickPulse 0.3s ease-out forwards;
+}
+
+@keyframes torClickPulse {
+  0% { opacity: 0.95; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tor-agent-cursor.is-clicking .tor-cursor-ring {
+    animation-name: torClickFade;
+  }
+}
+
+@keyframes torClickFade {
+  0% { opacity: 0.85; transform: scale(0.68); }
+  100% { opacity: 0; transform: scale(0.68); }
+}
+
+/* Bottom Panel: Auto-Scrolling Playwright MCP Trace & Empirical 15-Trial Summary */
+.p3-telemetry-panel {
+  width: 100%;
+  border: 1px solid #E5E5E5;
+  border-radius: 10px;
+  background: #FAFAFA;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.p3-tel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.p3-tel-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p3-tel-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #141413;
+}
+
+.p3-emp-ver {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.p3-tel-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #141413;
+  white-space: nowrap;
+}
+
+.p3-tel-sub {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6B7280;
+  white-space: nowrap;
+}
+
+.p3-mcp-log {
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #374151;
+  height: 130px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.p3-log-entry {
+  padding-bottom: 5px;
+  border-bottom: 1px solid #F4F4F5;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.p3-log-entry:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.p3-log-step {
+  color: var(--shop-trace-step);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.p3-log-tool {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #0F766E;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.p3-log-refusal {
+  color: var(--shop-refusal-ink);
+  font-weight: 600;
+}
+
+/* Empirical Cell Summary Footer Strip (n = 15 trials from Table C.3) */
+.p3-empirical-box {
+  background: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 7px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.p3-emp-bar {
+  flex: 1;
+  min-width: 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: #F3F4F6;
+  overflow: hidden;
+  display: flex;
+}
+
+.p3-emp-seg-c { background: #009E73; }
+.p3-emp-seg-r { background: #D7301F; }
+.p3-emp-seg-f { background: #9CA3AF; }
+
+.p3-emp-provenance {
+  margin: 0.45rem 0;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.p3-emp-counts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: #4B5563;
+  white-space: nowrap;
+}
+
+.p3-emp-counts span strong {
+  color: #141413;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   DARK MODE ADAPTATION ([data-theme="dark"] — openwhisper.io dark greyscale)
+   ============================================================================ */
+
+html[data-theme="dark"] .oai-sim-card {
+  background: hsl(0 0% 15.5%);
+  border-color: hsl(0 0% 24%);
+  color: hsl(0 0% 94%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="dark"] .oai-sim-title,
+html[data-theme="dark"] .p1-chart-title,
+html[data-theme="dark"] .oai-scrubber-readout,
+html[data-theme="dark"] .p3-tel-title,
+html[data-theme="dark"] .p3-tel-header-right,
+html[data-theme="dark"] .p3-emp-counts span strong {
+  color: hsl(0 0% 95%);
+}
+
+html[data-theme="dark"] .oai-sim-subtitle,
+html[data-theme="dark"] .oai-sim-control label,
+html[data-theme="dark"] .p1-chart-legend,
+html[data-theme="dark"] .oai-scrubber-label,
+html[data-theme="dark"] .p3-tel-sub,
+html[data-theme="dark"] .p3-emp-counts {
+  color: hsl(0 0% 68%);
+}
+
+html[data-theme="dark"] .oai-sim-toolbar,
+html[data-theme="dark"] .oai-sim-footer-actions,
+html[data-theme="dark"] .p1-chart-section,
+html[data-theme="dark"] .p3-tel-header {
+  border-color: hsl(0 0% 23%);
+}
+
+html[data-theme="dark"] .oai-sim-btn {
+  background: hsl(0 0% 19%);
+  border-color: hsl(0 0% 34%);
+  color: hsl(0 0% 92%);
+}
+
+html[data-theme="dark"] .oai-sim-btn:hover,
+html[data-theme="dark"] .oai-sim-btn.is-active {
+  background: hsl(0 0% 93%);
+  border-color: hsl(0 0% 93%);
+  color: hsl(0 0% 12%);
+}
+
+html[data-theme="dark"] .oai-custom-trigger {
+  background: hsl(0 0% 18.5%);
+  border-color: hsl(0 0% 27%);
+  color: hsl(0 0% 94%);
+}
+
+html[data-theme="dark"] .oai-custom-trigger:hover {
+  border-color: hsl(0 0% 40%);
+  background: hsl(0 0% 20.5%);
+}
+
+html[data-theme="dark"] .oai-custom-dropdown.is-open .oai-custom-trigger {
+  border-color: hsl(0 0% 72%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .oai-custom-menu {
+  background: hsl(0 0% 18%);
+  border-color: hsl(0 0% 28%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .oai-custom-option {
+  color: hsl(0 0% 86%);
+}
+
+html[data-theme="dark"] .oai-custom-option:hover {
+  background: hsl(0 0% 24%);
+  color: hsl(0 0% 98%);
+}
+
+html[data-theme="dark"] .oai-custom-option.is-selected {
+  background: hsl(0 0% 22%);
+  color: hsl(0 0% 98%);
+}
+
+html[data-theme="dark"] .oai-custom-option-check {
+  color: hsl(0 0% 96%);
+}
+
+html[data-theme="dark"] .oai-sim-status-pill {
+  background: hsl(0 0% 18.5%);
+  border-color: hsl(0 0% 26%);
+  color: hsl(0 0% 86%);
+}
+
+html[data-theme="dark"] .oai-scrubber-slider {
+  --slider-track: hsl(0 0% 54%);
+}
+
+html[data-theme="dark"] .oai-scrubber-slider::-webkit-slider-thumb {
+  background: hsl(0 0% 94%);
+  border-color: hsl(0 0% 16%);
+  box-shadow: 0 0 0 1px hsl(0 0% 94%);
+}
+
+html[data-theme="dark"] .oai-scrubber-slider::-moz-range-thumb {
+  background: hsl(0 0% 94%);
+  border-color: hsl(0 0% 16%);
+  box-shadow: 0 0 0 1px hsl(0 0% 94%);
+}
+
+/* Phase 3 Dark Mode */
+html[data-theme="dark"] #p3-sim-card {
+  --shop-success-ink: #6EE7B7;
+  --shop-refusal-ink: #FCA5A5;
+  --shop-trace-step: #A5B4FC;
+}
+
+html[data-theme="dark"] .tor-browser-window {
+  background: hsl(0 0% 16%);
+  border-color: hsl(0 0% 25%);
+}
+
+html[data-theme="dark"] .tor-chrome-top {
+  background: hsl(0 0% 13.5%);
+  border-color: hsl(0 0% 23%);
+  color: hsl(0 0% 92%);
+}
+
+html[data-theme="dark"] .tor-brand-badge,
+html[data-theme="dark"] .tor-store-brand,
+html[data-theme="dark"] .tor-item-title,
+html[data-theme="dark"] .tor-item-price,
+html[data-theme="dark"] .tor-detail-name,
+html[data-theme="dark"] .tor-detail-price-big,
+html[data-theme="dark"] .tor-field-val,
+html[data-theme="dark"] .tor-search-query,
+html[data-theme="dark"] .tor-stage-meta-row strong {
+  color: hsl(0 0% 94%);
+}
+
+html[data-theme="dark"] .tor-circuit-pill,
+html[data-theme="dark"] .tor-url-input,
+html[data-theme="dark"] .tor-store-tag,
+html[data-theme="dark"] .tor-store-cart,
+html[data-theme="dark"] .tor-search-bar {
+  background: hsl(0 0% 19%);
+  border-color: hsl(0 0% 27%);
+  color: hsl(0 0% 84%);
+}
+
+html[data-theme="dark"] .tor-url-bar-row {
+  background: hsl(0 0% 15%);
+  border-color: hsl(0 0% 23%);
+}
+
+html[data-theme="dark"] .tor-viewport {
+  background: hsl(0 0% 16.5%);
+}
+
+html[data-theme="dark"] .tor-store-navbar {
+  border-color: hsl(0 0% 23%);
+}
+
+html[data-theme="dark"] .tor-item-card,
+html[data-theme="dark"] .tor-product-detail-card,
+html[data-theme="dark"] .tor-detail-panel {
+  background: hsl(0 0% 19%);
+  border-color: hsl(0 0% 26%);
+}
+
+html[data-theme="dark"] .tor-item-card.is-selected {
+  background: rgba(79, 70, 229, 0.14);
+  border-color: #6366F1;
+}
+
+html[data-theme="dark"] .tor-detail-panel.is-done-card {
+  background: rgba(6, 95, 70, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+html[data-theme="dark"] .tor-detail-panel.is-refused-card {
+  background: rgba(153, 27, 27, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+html[data-theme="dark"] .tor-form-field {
+  background: hsl(0 0% 16%) !important;
+  border-color: hsl(0 0% 26%) !important;
+}
+
+html[data-theme="dark"] .p3-telemetry-panel {
+  background: hsl(0 0% 14.5%);
+  border-color: hsl(0 0% 24%);
+}
+
+html[data-theme="dark"] .p3-mcp-log,
+html[data-theme="dark"] .p3-empirical-box,
+html[data-theme="dark"] .p3-emp-ver {
+  background: hsl(0 0% 18%);
+  border-color: hsl(0 0% 26%);
+  color: hsl(0 0% 86%);
+}
+
+html[data-theme="dark"] .p3-log-entry {
+  border-color: hsl(0 0% 23%);
+}
+
+
+
+@media (max-width: 760px), (pointer: coarse) {
+  .oai-sim-select.is-native-hidden {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--rule-hairline);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font: 1rem var(--font-sans);
+    text-overflow: ellipsis;
+  }
+
+  .oai-custom-dropdown {
+    display: none;
+  }
+
+  .oai-sim-btn,
+  .oai-scrubber-slider {
+    min-height: 44px;
+  }
+
+  .oai-scrubber-slider {
+    touch-action: pan-y;
+  }
+}
+
+@media (max-width: 760px) {
+  .oai-sim-card {
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+  .oai-sim-header {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .oai-sim-actions {
+    flex-wrap: wrap;
+  }
+
+  #p1-sim-card .oai-sim-toolbar,
+  #p3-sim-card .oai-sim-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .oai-sim-control {
+    display: grid;
+    min-width: 0;
+  }
+
+  .oai-sim-status-pill {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .p1-svg-wrap {
+    overflow-x: auto;
+  }
+
+  .p1-svg-wrap > svg {
+    min-width: 660px;
+  }
+
+  .oai-scrubber-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .oai-scrubber-slider {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  .oai-scrubber-readout {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@container (max-width: 630px) {
+  .tor-viewport {
+    padding: 0.75rem;
+  }
+
+  .tor-store-navbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .tor-store-brand {
+    flex-wrap: wrap;
+  }
+
+  .tor-search-bar {
+    min-width: 0;
+  }
+
+  .tor-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tor-product-detail-card {
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  }
+
+  .tor-checkout-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 420px) {
+  .tor-chrome-top {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding-inline: 0.55rem;
+  }
+
+  .tor-nav-arrows {
+    display: none;
+  }
+
+  .tor-url-input {
+    flex: 1 0 100%;
+    order: 1;
+  }
+
+  .tor-store-brand,
+  .tor-stage-meta-row,
+  .tor-cta-row,
+  .tor-item-meta {
+    flex-wrap: wrap;
+  }
+
+  .tor-item-thumb {
+    height: 4rem;
+  }
+
+  .tor-product-detail-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tor-detail-photo-wrap {
+    max-width: 9rem;
+  }
+
+  .tor-detail-panel,
+  .tor-product-detail-card {
+    padding: 0.65rem;
+  }
+
+  .tor-btn-pair {
+    flex-wrap: wrap;
+  }
+
+  .tor-action-btn {
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .tor-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tor-field-val,
+  .tor-refusal-copy {
+    overflow-wrap: anywhere;
+  }
+
+  .tor-thumb-md,
+  .tor-thumb-lg {
+    width: 3.25rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .p3-tel-header-left,
+  .p3-emp-counts {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+  }
+}
+
+/* Pixel-mosaic masks for withheld Phase 3 content (matches the paper's masked figures) */
+.px-mask {
+  display: inline-block;
+  vertical-align: -0.15em;
+  height: 1.05em;
+  /* Coarse colour blocks, as in the poster's pixelated pictographs */
+  background-repeat: no-repeat;
+  background-position: left center;
+  image-rendering: pixelated;
+}
+.px-mask.px-emoji { width: 1.15em; height: 1.15em; background-size: 100% 100%; }
+.px-mask.px-emoji.px-v0 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%204%22%20width%3D%224%22%20height%3D%224%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D6E1F5%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239DB5E6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239DB5E6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232C55A8%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235B82CF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D6E1F5%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235B82CF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232C55A8%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239DB5E6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D6E1F5%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239DB5E6%22%20fill-opacity%3D%220.9%22%2F%3E%3C%2Fsvg%3E"); }
+.px-mask.px-emoji.px-v1 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%204%22%20width%3D%224%22%20height%3D%224%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3EBF9%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3EBF9%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B5CBEF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2379A0E0%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2379A0E0%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B5CBEF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B5CBEF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233D74C9%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233D74C9%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B5CBEF%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3EBF9%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3EBF9%22%20fill-opacity%3D%220.9%22%2F%3E%3C%2Fsvg%3E"); }
+.px-mask.px-emoji.px-v2 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%204%22%20width%3D%224%22%20height%3D%224%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D2D2D2%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A5A5A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262626%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262626%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D2D2D2%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239A9A9A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262626%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%239A9A9A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23262626%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D2D2D2%22%20fill-opacity%3D%220.9%22%2F%3E%3C%2Fsvg%3E"); }
+.px-mask.px-emoji.px-v3 { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%204%204%22%20width%3D%224%22%20height%3D%224%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23EDB58C%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23EDB58C%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F7DCC6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9864F%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B4532A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9864F%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23EDB58C%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B4532A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B4532A%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F7DCC6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F7DCC6%22%20fill-opacity%3D%220.9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23EDB58C%22%20fill-opacity%3D%220.9%22%2F%3E%3C%2Fsvg%3E"); }
+.px-mask.px-query { width: 10em; max-width: 60%; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2022%202%22%20width%3D%2222%22%20height%3D%222%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.77%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.58%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.71%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.71%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.78%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.58%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.58%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.7%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.68%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.66%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.84%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.75%22%2F%3E%3C%2Fsvg%3E"); background-size: auto 100%; }
+.px-mask.px-desc { display: block; width: 92%; height: 2.4em; margin: 2px 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%205%22%20width%3D%2260%22%20height%3D%225%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.78%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.84%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.55%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.66%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.68%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.7%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.68%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.78%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.58%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2239%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%2241%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%2241%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.55%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.71%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%2247%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2248%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.78%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2251%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2251%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2252%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%2252%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2255%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%2255%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2256%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2257%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2257%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.65%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2259%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%2259%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.78%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.77%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.71%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.79%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.84%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.68%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.66%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.74%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.58%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.82%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.59%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.64%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.84%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.71%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.57%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.81%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.73%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.76%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.66%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.72%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.7%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234B5563%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.63%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.75%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.67%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.56%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.6%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B7280%22%20fill-opacity%3D%220.8%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.62%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238B93A1%22%20fill-opacity%3D%220.69%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.61%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.85%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23AEB4BE%22%20fill-opacity%3D%220.83%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.66%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23CDD1D8%22%20fill-opacity%3D%220.8%22%2F%3E%3C%2Fsvg%3E"); background-size: auto 100%; }
+html[data-theme="dark"] .px-mask.px-query, html[data-theme="dark"] .px-mask.px-desc { filter: invert(0.85); }

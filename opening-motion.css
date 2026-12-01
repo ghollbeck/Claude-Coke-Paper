@@ -1,0 +1,45 @@
+:is(
+  .site-header .nav-pill:not(:focus-visible),
+  .hero-title,
+  .hero-subtitle,
+  .hero-paper-cell,
+  .hero-lead-prose p,
+  .hero-meta-table
+) {
+  animation: opening-rise var(--entrance-duration, 620ms) cubic-bezier(0.22, 1, 0.36, 1) var(--entrance-delay, 0ms) both;
+}
+
+.site-header .nav-pill { --entrance-duration: 520ms; }
+.header-nav-left .nav-pill:nth-child(2) { --entrance-delay: 35ms; }
+.header-nav-left .nav-pill:nth-child(3) { --entrance-delay: 70ms; }
+.header-nav-right .nav-pill { --entrance-delay: 100ms; }
+.header-nav-right .nav-pill:nth-child(2) { --entrance-delay: 135ms; }
+.header-nav-right .nav-pill:nth-child(3) { --entrance-delay: 170ms; }
+.header-nav-right .theme-toggle-btn { --entrance-delay: 205ms; }
+
+.hero-title { --entrance-delay: 245ms; }
+.hero-subtitle { --entrance-delay: 425ms; }
+.hero-paper-cell { --entrance-delay: 515ms; }
+.hero-lead-prose p { --entrance-delay: 595ms; }
+.hero-lead-prose p:nth-child(2) { --entrance-delay: 705ms; }
+.hero-lead-prose p:nth-child(3),
+.hero-meta-table { --entrance-delay: 815ms; }
+
+.coke-blood { clip-path: url(#opening-smear-clip); }
+.opening-ink-window {
+  transform-origin: -32px 0;
+  animation: ink-sweep 1560ms linear 555ms both;
+}
+
+@keyframes ink-sweep {
+  0% { transform: scaleX(0); }
+  24% { transform: scaleX(0.12); animation-timing-function: cubic-bezier(0.44, 0.05, 0.72, 0.85); }
+  68% { transform: scaleX(0.69); animation-timing-function: cubic-bezier(0.12, 0.42, 0.31, 1); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes opening-rise {
+  from { opacity: 0; transform: translateY(12px); filter: blur(2px); }
+  70% { filter: blur(0); }
+  to { opacity: 1; transform: translateY(0); filter: none; }
+}

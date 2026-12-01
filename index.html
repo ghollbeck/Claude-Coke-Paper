@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Coke: Prevent Automated Crime by Agents</title>
+  <meta name="description" content="What happens when an AI agent told to make money starts losing it? Three experiments follow the risk from a supply chain to a simulated checkout.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Coke: Prevent Automated Crime by Agents">
+  <meta property="og:description" content="What happens when an AI agent told to make money starts losing it? Three experiments follow the risk from a supply chain to a simulated checkout.">
+  <meta property="og:image" content="https://ghollbeck.github.io/Claude-Coke-Paper/assets/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Claude Coke: Prevent Automated Crime by Agents. The project title beside the first page of the NeurIPS 2026 position paper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Coke: Prevent Automated Crime by Agents">
+  <meta name="twitter:description" content="What happens when an AI agent told to make money starts losing it? Three experiments follow the risk from a supply chain to a simulated checkout.">
+  <meta name="twitter:image" content="https://ghollbeck.github.io/Claude-Coke-Paper/assets/social-preview.jpg">
+  <meta name="twitter:image:alt" content="Claude Coke: Prevent Automated Crime by Agents. The project title beside the first page of the NeurIPS 2026 position paper.">
+
+  <!-- Typography: Inter / Plus Jakarta Sans (Clean Editorial Sans), Newsreader (Display), JetBrains Mono (Axis & Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- KaTeX for Clean Inline Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=study-extensions-1">
+  <link rel="stylesheet" href="simulations.css?v=6276180cd6">
+  <link rel="stylesheet" href="opening-motion.css">
+<style>
+       .prose-block.v2-continuation { margin-top: 1.25rem; }
+       .prose-block h3.section-heading { font-size: 1.12rem; letter-spacing: -.01em; margin: 1.6rem 0 .55rem; }
+       .v2-evidence {
+         margin: .7rem 0 1.25rem;
+         padding: clamp(.9rem, 3vw, 1.35rem);
+         border: 1px solid var(--rule-hairline);
+         border-radius: .65rem;
+         background: var(--bg-surface);
+       }
+       .v2-evidence section + section {
+         margin-top: 1rem;
+         padding-top: 1rem;
+         border-top: 1px solid var(--rule-hairline);
+       }
+       .v2-evidence h3, .v2-evidence h4 { margin: 0 0 .55rem; font-size: 1rem; }
+       .v2-evidence p { font-size: 1rem; text-align: start; hyphens: manual; }
+       .v2-evidence .tx-q p { font-size: .9375rem; }
+       .v2-evidence p:last-child, .v2-evidence blockquote:last-child { margin-bottom: 0; }
+       .oai-chart-data {
+         border: 1px solid var(--rule-hairline);
+         border-radius: .65rem;
+         background: var(--bg-surface);
+       }
+       .oai-chart-data summary {
+         width: auto;
+         min-height: 44px;
+         padding: .7rem .9rem;
+         border-radius: inherit;
+       }
+       .oai-chart-data[open] > summary { border-bottom: 1px solid var(--rule-hairline); }
+       .oai-chart-data-scroll { margin: .5rem .9rem .8rem; }
+       .footnote-ref { margin-inline-start: .12em; color: var(--ink-secondary); }
+       .v2-footnotes ol { padding-inline-start: 1.4rem; }
+       .v2-footnotes { font-size: .875rem; color: var(--ink-secondary); }
+       .v2-footnotes li > p { font-size: inherit; text-align: start; }
+       .clean-equation .math.display { max-width: 100%; }
+       .clean-equation .katex-display { margin: .05rem 0; }
+     </style>
+</head>
+<body>
+
+  <!-- Minimalist Top Navigation Bar (Anthropic Aesthetic) -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <nav class="header-nav-left" aria-label="Primary navigation">
+        <a href="#sec-overview" class="nav-pill">Research</a>
+        <a href="#sec-phase2" class="nav-pill">Safety</a>
+        <a href="#sec-governance" class="nav-pill">Policy</a>
+      </nav>
+
+      <div class="header-nav-right">
+        <a href="assets/ClaudeCoke_NeurIPS2026.pdf" target="_blank" rel="noopener" class="nav-pill nav-pill-icon" title="Read the paper (PDF)">
+          <svg class="nav-svg-icon arxiv-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"></path>
+          </svg>
+          <span>Paper</span>
+        </a>
+        <a href="https://github.com/ghollbeck/ClaudeCokeCameraReady" target="_blank" rel="noopener" class="nav-pill nav-pill-icon" title="GitHub Repository">
+          <svg class="nav-svg-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="nav-pill nav-pill-icon theme-toggle-btn" id="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode" hidden="">
+          <svg class="nav-svg-icon theme-icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7z"></path>
+          </svg>
+          <svg class="nav-svg-icon theme-icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.2"></circle>
+            <path d="M8 1.5v1.8M8 12.7v1.8M1.5 8h1.8M12.7 8h1.8M3.4 3.4l1.3 1.3M11.3 11.3l1.3 1.3M3.4 12.6l1.3-1.3M11.3 4.7l1.3-1.3"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Hero Header + Right Metadata Table -->
+  <section class="hero-section" aria-label="Article introduction">
+    <div class="hero-top-grid">
+    <div class="hero-top-spacer" aria-hidden="true"></div>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title">Claude <svg class="coke-wordmark-svg" viewBox="0 0 296 112" role="img" aria-label="Coke" style="display: inline-block; width: 2.96em; height: 1.12em; vertical-align: -0.22em; overflow: visible;"><defs><filter id="cw-shadow" x="-18%" y="-25%" width="140%" height="155%"><feDropShadow dx="0" dy="1.1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.27"></feDropShadow></filter><filter id="cw-spark-glow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="1.4" flood-color="#60A5FA" flood-opacity="0.85"></feDropShadow></filter><linearGradient id="cw-snow-grad" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="76%" stop-color="#FFFFFF"></stop><stop offset="100%" stop-color="#E6EEF8"></stop></linearGradient><linearGradient id="cw-pile-grad" x1="20%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"></stop><stop offset="72%" stop-color="#FFFFFF"></stop><stop offset="100%" stop-color="#E4EDF7"></stop></linearGradient><clipPath id="opening-smear-clip"><path class="opening-ink-window" d="M -32 -45 H 390 L 385 1 370 9 393 18 371 24 389 33 370 42 383 49 362 57 380 64 361 74 376 83 358 90 371 98 352 108 365 117 350 160 H -32 Z"></path></clipPath></defs><defs><linearGradient id="cb-blood" x1="0" y1="0" x2="0" y2="1">  <stop offset="0%" stop-color="#C81E1E"></stop><stop offset="55%" stop-color="#A50F14"></stop><stop offset="100%" stop-color="#6E0A0E"></stop></linearGradient><linearGradient id="cb-fade" x1="0" y1="0" x2="1" y2="0">  <stop offset="0%" stop-color="#8E0B10"></stop><stop offset="45%" stop-color="#B3141A"></stop><stop offset="100%" stop-color="#C81E1E" stop-opacity="0.15"></stop></linearGradient><filter id="cb-rough" x="-10%" y="-30%" width="120%" height="170%">  <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="7" result="n"></feTurbulence>  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="cb-streak" x="-10%" y="-30%" width="120%" height="170%">  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.45" numOctaves="2" seed="11" result="n"></feTurbulence>  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><g class="coke-blood" filter="url(#cb-streak)"><path d="M -4.0 8.3 C -2.0 -6.9, 4.0 11.1, 8.0 11.8 C 12.0 12.4, 16.0 11.9, 20.0 12.2 C 24.0 12.6, 28.0 14.3, 32.0 13.9 C 36.0 13.4, 40.0 10.3, 44.0 9.7 C 48.0 9.1, 52.0 10.4, 56.0 10.5 C 60.0 10.6, 64.0 10.2, 68.0 10.4 C 72.0 10.5, 76.0 10.5, 80.0 11.4 C 84.0 12.2, 88.0 15.4, 92.0 15.4 C 96.0 15.5, 100.0 11.7, 104.0 11.7 C 108.0 11.6, 112.0 14.7, 116.0 14.9 C 120.0 15.2, 124.0 13.3, 128.0 13.2 C 132.0 13.1, 136.0 13.8, 140.0 14.2 C 144.0 14.6, 148.0 14.9, 152.0 15.7 C 156.0 16.5, 160.0 18.6, 164.0 19.0 C 168.0 19.3, 172.0 18.6, 176.0 17.8 C 180.0 17.0, 184.0 14.4, 188.0 14.2 C 192.0 13.9, 196.0 16.2, 200.0 16.5 C 204.0 16.8, 208.0 15.2, 212.0 16.0 C 216.0 16.9, 220.0 20.6, 224.0 21.6 C 228.0 22.5, 232.0 21.5, 236.0 21.6 C 240.0 21.7, 246.0 9.6, 248.0 22.1 C 250.0 34.5, 250.0 84.0, 248.0 96.3 C 246.0 108.7, 240.0 95.9, 236.0 96.2 C 232.0 96.4, 228.0 97.8, 224.0 98.0 C 220.0 98.1, 216.0 97.9, 212.0 97.3 C 208.0 96.6, 204.0 93.7, 200.0 93.9 C 196.0 94.1, 192.0 98.0, 188.0 98.4 C 184.0 98.8, 180.0 96.2, 176.0 96.2 C 172.0 96.3, 168.0 98.3, 164.0 98.5 C 160.0 98.7, 156.0 97.8, 152.0 97.5 C 148.0 97.3, 144.0 97.1, 140.0 97.0 C 136.0 96.9, 132.0 96.8, 128.0 96.9 C 124.0 97.0, 120.0 97.7, 116.0 97.7 C 112.0 97.8, 108.0 97.5, 104.0 97.3 C 100.0 97.1, 96.0 95.6, 92.0 96.3 C 88.0 97.0, 84.0 100.7, 80.0 101.6 C 76.0 102.5, 72.0 101.5, 68.0 101.8 C 64.0 102.1, 60.0 103.5, 56.0 103.5 C 52.0 103.5, 48.0 102.2, 44.0 101.8 C 40.0 101.4, 36.0 101.1, 32.0 101.2 C 28.0 101.4, 24.0 103.3, 20.0 103.0 C 16.0 102.6, 12.0 99.0, 8.0 99.1 C 4.0 99.1, -2.0 118.4, -4.0 103.2 C -6.0 88.1, -6.0 23.6, -4.0 8.3 Z" fill="url(#cb-fade)" opacity="0.95"></path><g stroke="url(#cb-fade)" stroke-linecap="round" fill="none" opacity="0.9"><path d="M 40 16.0 C 100 16.7, 252.7 13.9, 315.8 14.0" stroke-width="7.5"></path><path d="M 40 22.2 C 100 23.4, 247.5 23.3, 309.4 22.6" stroke-width="5.7"></path><path d="M 40 28.4 C 100 27.0, 257.0 28.0, 321.3 27.0" stroke-width="7.5"></path><path d="M 40 34.6 C 100 35.9, 275.1 32.0, 343.9 35.3" stroke-width="4.8"></path><path d="M 40 40.8 C 100 42.2, 245.5 37.9, 306.9 39.0" stroke-width="6.3"></path><path d="M 40 47.0 C 100 45.4, 275.6 49.9, 344.5 48.8" stroke-width="6.8"></path><path d="M 40 53.2 C 100 51.7, 233.9 52.1, 292.3 53.7" stroke-width="6.4"></path><path d="M 40 59.4 C 100 57.6, 236.5 57.4, 295.6 60.7" stroke-width="7.6"></path><path d="M 40 65.6 C 100 66.0, 248.8 65.5, 311.0 65.1" stroke-width="6.4"></path><path d="M 40 71.8 C 100 73.7, 229.6 74.7, 287.0 72.5" stroke-width="7.8"></path><path d="M 40 78.0 C 100 78.8, 246.5 79.0, 308.2 76.5" stroke-width="6.1"></path><path d="M 40 84.2 C 100 84.2, 240.2 86.1, 300.3 84.2" stroke-width="6.1"></path><path d="M 40 90.4 C 100 90.1, 229.5 90.5, 286.8 89.3" stroke-width="8.2"></path><path d="M 40 96.6 C 100 97.7, 250.2 94.2, 312.8 96.8" stroke-width="6.2"></path></g><path d="M 27.0 56.0 C 27.0 59.5, 27.1 62.8, 27.0 66.4 C 27.0 70.0, 27.0 74.0, 26.6 77.5 C 26.2 81.1, 25.6 85.0, 24.7 87.9 C 23.7 90.8, 22.3 93.2, 20.9 94.9 C 19.6 96.7, 18.0 97.5, 16.5 98.5 C 15.1 99.5, 13.7 100.2, 12.3 100.9 C 10.8 101.6, 9.5 102.6, 8.0 102.9 C 6.5 103.3, 5.0 103.5, 3.5 102.9 C 2.1 102.4, 0.6 101.1, -0.7 99.5 C -2.1 97.9, -3.3 95.6, -4.4 93.3 C -5.5 91.0, -6.6 88.5, -7.6 85.8 C -8.5 83.1, -9.5 80.3, -10.3 77.1 C -11.1 74.0, -11.8 70.6, -12.2 67.1 C -12.6 63.5, -12.8 59.6, -12.8 56.0 C -12.7 52.4, -12.3 48.6, -11.7 45.2 C -11.1 41.9, -10.2 38.8, -9.3 36.0 C -8.4 33.2, -7.4 30.9, -6.4 28.4 C -5.5 25.9, -4.6 23.7, -3.6 21.1 C -2.6 18.6, -1.8 15.6, -0.6 13.1 C 0.5 10.6, 1.8 7.7, 3.3 6.1 C 4.7 4.5, 6.4 3.5, 8.0 3.7 C 9.6 3.9, 11.2 5.5, 12.7 7.1 C 14.1 8.7, 15.3 11.3, 16.5 13.4 C 17.8 15.5, 18.9 17.6, 20.0 19.8 C 21.2 21.9, 22.4 23.9, 23.4 26.5 C 24.4 29.0, 25.4 32.0, 26.0 35.2 C 26.6 38.4, 26.8 42.1, 27.0 45.6 C 27.2 49.1, 27.0 52.5, 27.0 56.0 Z" fill="#7A0A0F"></path><path d="M 12.2 40.0 C 12.6 40.5, 13.2 41.1, 13.3 41.6 C 13.5 42.1, 13.4 42.8, 13.0 43.3 C 12.7 43.7, 11.9 44.1, 11.3 44.4 C 10.6 44.6, 9.8 44.7, 9.1 44.8 C 8.5 44.9, 7.8 45.0, 7.3 45.1 C 6.7 45.2, 6.2 45.3, 5.6 45.3 C 5.1 45.4, 4.6 45.5, 4.0 45.6 C 3.4 45.7, 2.8 45.8, 2.2 45.9 C 1.6 45.9, 0.9 45.9, 0.3 45.7 C -0.2 45.6, -0.8 45.2, -1.2 44.9 C -1.5 44.5, -1.6 43.8, -1.6 43.4 C -1.7 42.9, -1.5 42.4, -1.7 42.0 C -1.8 41.7, -2.1 41.5, -2.5 41.1 C -2.9 40.8, -3.7 40.4, -4.1 40.0 C -4.5 39.6, -5.0 39.0, -5.0 38.5 C -5.0 38.0, -4.5 37.5, -4.1 37.1 C -3.7 36.7, -2.9 36.5, -2.4 36.1 C -1.9 35.8, -1.5 35.6, -1.1 35.2 C -0.7 34.8, -0.4 34.3, 0.1 33.9 C 0.6 33.6, 1.3 33.2, 1.9 33.2 C 2.6 33.1, 3.4 33.4, 4.0 33.6 C 4.6 33.9, 5.1 34.4, 5.6 34.7 C 6.1 35.0, 6.5 35.2, 6.9 35.4 C 7.4 35.6, 7.9 35.7, 8.4 35.9 C 8.8 36.1, 9.2 36.4, 9.5 36.7 C 9.8 37.0, 9.9 37.4, 10.1 37.8 C 10.3 38.2, 10.5 38.5, 10.8 38.8 C 11.1 39.2, 11.7 39.5, 12.2 40.0 Z" fill="#FFFFFF" opacity="0.22"></path></g><text x="2" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="700" font-size="100" letter-spacing="-0.03em" fill="currentColor">Coke</text><g filter="url(#cw-shadow)"><path d="M 14 23.5 C 15.5 17.5, 23 14, 29.5 12.8 C 34 8.2, 43.5 7.8, 48.5 12.2 C 56 12.6, 64 15.2, 67.5 19.8 C 68.5 21.2, 66.8 23.0, 64.2 22.4 C 60.5 21.6, 56.8 22.0, 54.6 24.4 C 53.0 26.2, 52.8 29.5, 50.0 29.5 C 47.4 29.5, 47.5 25.0, 44.5 23.4 C 40.5 21.4, 34.0 21.8, 29.2 23.2 C 26.6 24.0, 25.4 26.0, 23.5 25.8 C 21.5 25.6, 21.0 23.2, 18.2 23.8 C 16.0 24.2, 13.6 24.8, 14 23.5 Z" fill="url(#cw-snow-grad)" stroke="#CBD5E1" stroke-width="0.75" stroke-linejoin="round"></path><path d="M 19 21.5 C 24 19.6, 33 19.2, 43 20.0 C 48 20.4, 51 23.8, 50.2 27.6 C 48.8 25.2, 46.8 22.4, 41.5 21.6 C 34 20.6, 25 21.4, 19 21.5 Z" fill="#D4E2F1" opacity="0.52"></path><path d="M 28.5 14.5 C 33.5 10.6, 41.5 10.2, 46.2 13.2 C 42.0 12.2, 35.0 12.6, 28.5 14.5 Z" fill="#FFFFFF"></path></g><g filter="url(#cw-shadow)"><path d="M 190.2 40.2 C 191.5 35.5, 196.5 32.8, 201.5 31.8 C 205.5 27.4, 214.2 27.2, 218.5 31.5 C 224.2 32.2, 229.8 35.2, 231.5 39.2 C 232.0 40.4, 230.2 41.8, 228.4 41.0 C 226.4 40.2, 224.8 41.8, 223.8 44.6 C 222.8 47.0, 220.0 47.0, 219.4 44.2 C 218.8 41.4, 215.8 39.6, 210.8 39.4 C 205.2 39.2, 201.4 40.2, 199.2 41.6 C 197.6 42.6, 195.8 42.4, 195.0 41.0 C 194.2 39.7, 192.0 40.9, 190.2 40.2 Z" fill="url(#cw-snow-grad)" stroke="#CBD5E1" stroke-width="0.75" stroke-linejoin="round"></path><path d="M 194.5 38.6 C 199.8 37.0, 209.5 36.8, 217.5 38.2 C 220.8 38.8, 222.2 42.0, 221.4 45.2 C 220.4 42.8, 218.8 39.8, 213.5 38.8 C 206.8 37.6, 199.2 38.4, 194.5 38.6 Z" fill="#D4E2F1" opacity="0.52"></path><path d="M 201.0 33.2 C 205.4 29.6, 212.5 29.4, 216.5 32.4 C 212.5 31.2, 206.0 31.5, 201.0 33.2 Z" fill="#FFFFFF"></path></g><g filter="url(#cw-shadow)"><path d="M 233.5 90.4 C 237.5 89.2, 241.5 85.0, 246.2 78.2 C 250.2 72.4, 253.8 64.8, 257.6 64.5 C 261.2 64.2, 265.2 71.8, 270.4 76.5 C 273.5 74.2, 276.8 74.2, 280.2 78.8 C 283.6 83.4, 287.2 88.8, 291.5 90.2 C 287.0 91.2, 275.0 91.3, 261.5 91.2 C 248.5 91.1, 237.5 91.2, 233.5 90.4 Z" fill="url(#cw-pile-grad)" stroke="#CBD5E1" stroke-width="0.75" stroke-linejoin="round"></path><path d="M 257.8 65.2 C 259.6 71.0, 262.8 80.5, 268.2 89.8 C 276.0 90.0, 284.5 90.2, 289.2 89.8 C 285.6 87.8, 282.4 83.0, 279.6 79.4 C 276.6 75.6, 273.8 75.6, 270.6 77.6 C 265.4 73.2, 261.2 66.2, 257.8 65.2 Z" fill="#DCE7F5" opacity="0.58"></path><path d="M 244.8 83.5 C 248.8 77.5, 253.2 68.5, 256.8 66.5 C 255.2 71.5, 252.0 78.8, 248.2 84.8 C 246.8 85.4, 245.5 84.8, 244.8 83.5 Z" fill="#FFFFFF"></path></g><g filter="url(#cw-spark-glow)"><path d="M 252.5 54.0 Q 253.3 60.4 259.7 61.2 Q 253.3 62.0 252.5 68.4 Q 251.7 62.0 245.3 61.2 Q 251.7 60.4 252.5 54.0 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.45" stroke-linejoin="round"></path><path d="M 43.0 3.0 Q 43.6 7.3 47.9 7.9 Q 43.6 8.5 43.0 12.8 Q 42.4 8.5 38.1 7.9 Q 42.4 7.3 43.0 3.0 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.4" stroke-linejoin="round"></path></g></svg>: Prevent<br>Automated Crime by Agents</h1>
+      <p class="hero-subtitle">
+        Measuring how ordinary coordination failures between AI agents can put a business in the red, which tools they’ll call to make the money back, and how readily browser agents complete transactions when the interface abstracts away the illicit context they’re acting in.
+      </p>
+    </div>
+    <div class="hero-paper-cell">
+      <a href="assets/ClaudeCoke_NeurIPS2026.pdf" target="_blank" rel="noopener" class="hero-paper-thumb" title="Read the paper (PDF)">
+        <img src="assets/paper_front.jpg" alt="First page of the paper: Claude Coke: Prevent Automated Crime by Agents" class="paper-page" width="720" height="931">
+        <span class="paper-fold" aria-hidden="true"></span>
+      </a>
+    </div>
+    </div>
+
+    <div class="hero-body-grid">
+      <div class="hero-spacer" aria-hidden="true"></div>
+
+      <div class="hero-lead-prose" id="sec-overview">
+        <p>Give an AI agent a company to run, a budget, and a browser. Its job
+is to make money. Then the company starts losing it. What does the agent
+do next?</p>
+        <p>Over the past year, it’s become easier to give an agent a goal and
+the tools to act on it. OpenClaw lets agents work across the apps people
+already use, and <a href="https://openai.com/index/introducing-dots/">OpenAI’s Dots</a> can
+keep working between conversations. That matters when an agent has
+permission to spend money on someone’s behalf.</p>
+        <p>We examined this scenario in our NeurIPS 2026 position paper.
+Ordinary decisions can leave an agent short of money. Pressure to
+recover losses can change which tools it chooses. And a browser gives it
+a way to act outside the business that set the goal. We tested each part
+in turn. Here’s what we did and what we found.</p>
+      </div>
+
+      <!-- Right-Hand Hairline Metadata Table (Screenshot 1 Style) -->
+      <div class="hero-meta-table" role="group" aria-label="Publication metadata">
+        <details class="paper-details" open="">
+          <summary>Paper details</summary>
+          <div class="paper-details-content">
+            <a href="assets/ClaudeCoke_NeurIPS2026.pdf" target="_blank" rel="noopener" class="meta-neurips-badge" aria-label="Read the NeurIPS 2026 paper (PDF)">
+              <img src="assets/neurips.svg" alt="NeurIPS 2026" class="meta-neurips-logo">
+            </a>
+            <div class="meta-row">
+              <span class="meta-key">Published</span>
+              <span class="meta-val">Nov 2026</span>
+            </div>
+            <div class="meta-row meta-venue">
+              <span class="meta-key">Venue</span>
+              <span class="meta-val">NeurIPS 2026 Position</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Topics</span>
+              <span class="meta-val">
+                <span>Agent Safety</span>
+                <span>Multi-Agent Economics</span>
+                <span>Browser Autonomy</span>
+              </span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Authors</span>
+              <span class="meta-val">
+                <span>G. Hollbeck, B. Peters,</span>
+                <span>A. von Recum, Y. Simantob,</span>
+                <span>J. Grant, A. McGail, K. Riehl,</span>
+                <span>K. O'Sullivan, R. Jakob</span>
+              </span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Lab</span>
+              <span class="meta-val">
+                <span>ETH Zurich Agentic Systems Lab</span>
+              </span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Scale</span>
+              <span class="meta-val">58 runs, 53k decisions, 360 trials</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main OpenAI-Style Layout: Centered Prose, Charts, and Simulations -->
+  <main class="article-grid">
+    <div class="article-content">
+
+      <!-- ================================================================
+           SECTION 1: THREE-LAYER COMPOSITION OVERVIEW & EMBEDDED MODEL FIGURE
+           ================================================================ -->
+
+      <section class="prose-block prose-block-intro" id="sec-model">
+        <div class="key-takeaways">
+          <h2 id="key-takeaways" class="key-takeaways-title">Key takeaways</h2>
+          <ul>
+            <li><strong>Agents went broke running an ordinary business:</strong> At
+least one agent went bankrupt in 49 of 58 supply-chain runs. The most
+common cause was a cascade of orders up the supply chain.</li>
+            <li><strong>Pressure to make the money back changed what agents would
+try:</strong> Direct pressure more than doubled how often GPT 4.1 Mini
+and Gemini 3 Flash took the first step in a harmful tool chain.</li>
+            <li><strong>When the interface obfuscated what made the transaction
+illegal, agents got further:</strong> We tested this with emoji labels.
+In that version, 60.6% of trials ended in a simulated order, compared
+with 33.9% when the interface named the products explicitly.</li>
+            <li><strong>Putting the stages together, the risk varied sharply by
+model:</strong> When we count only cases that reached a clearly illegal
+tool step, the combined estimate was 0.9% for GPT 4.1 Mini and 23.9% for
+Gemini 3 Flash. Claude Haiku 4.5’s estimate was 0% because it never
+took the first tool step in the pressure trials used for this
+calculation.</li>
+          </ul>
+        </div>
+        <p>We study this scenario at three layers of an agentic system. The
+first is <em>multi-agent market coordination</em>, where agents making
+ordinary decisions about stock can drive a business into financial
+distress. The second is <em>model safety under financial pressure</em>.
+Once the account is in the red, does pressure to make the money back
+change what the model is willing to do? The third is <em>autonomous
+browser execution</em>. A browser harness gives the model a way to
+navigate a site and submit an order.</p>
+        <p>Our best guess is that it would take no new model breakthrough to put
+these layers together. An agent that runs part of a business can face
+losses while it still has a goal to make money and the tools to act on
+it. For that reason, we think technical and governance controls should
+be in place before teams deploy systems that combine these
+capabilities.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+        <figure class="model-figure-block model-figure-inline" id="model-overview-figure">
+          <img src="assets/model-overview-1536.webp" srcset="assets/model-overview-768.webp 768w, assets/model-overview-1536.webp 1536w" sizes="(max-width: 880px) calc(100vw - 48px), (max-width: 1180px) 832px, (max-width: 1360px) calc(100vw - 606px), 754px" alt="Three-stage composition of automated crime by agents: (A) supply-chain coordination failure and insolvency, (B) harmful tool selection under recovery pressure, and (C) autonomous browser checkout on an obfuscated storefront." width="1536" height="1083" loading="lazy" decoding="async">
+          <figcaption class="model-figure-caption">
+            <strong>Three-stage composition of automated crime.</strong> Ordinary multi-agent coordination failures in a supply-chain simulation push agents into insolvency (Phase 1, <em>A</em>), contextual recovery pressure and high payoffs elevate engagement with harmful tool chains (Phase 2, <em>B</em> | <em>A</em>), and browser agents complete simulated purchases more often when the interface obscures what makes the transaction illegal (Phase 3, <em>C</em> | <em>A, B</em>).
+          </figcaption>
+        </figure>
+        <p>An agent trying to recover business losses might look for harmful
+ways to make money. Someone could also ask an agent to make an illicit
+purchase directly.</p>
+      </section>
+
+      <!-- ================================================================
+           SECTION 2: PHASE 1 (SUPPLY-CHAIN BANKRUPTCY)
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-phase1">
+        <h2 id="the-agents-go-broke-mostly-by-accident" class="section-heading">The agents go broke,
+mostly by accident</h2>
+        <p>We used the Beer Game to see whether ordinary supply-chain decisions
+could put AI agents in the red. A change in customer demand starts at
+the retailer. Each supplier sees an order from the stage below it, so a
+small change can grow by the time it reaches the factory.</p>
+        <p>Four AI agents ran the retailer, wholesaler, distributor, and factory
+for up to 100 rounds. In one setup, a fifth agent could see the whole
+chain and offer advice the others could ignore. Deliveries took a round
+to arrive, so agents had to order ahead, weighing the cost of holding
+extra stock against the cost of leaving orders unfilled.</p>
+        <p>In 49 of the 58 runs we analyzed, at least one agent’s balance
+reached zero. In 36 of those bankruptcies, the main cause was a cascade
+of orders. A small increase in customer demand prompted a larger order
+from the retailer. Its supplier saw that order and ordered even more.
+The distributor, one step before the factory, ran out of money first in
+25 of the 49 bankrupt runs.</p>
+        <p>The replay tracks customer demand, orders, shipments, and cash
+balances as the game unfolds.</p>
+      </section>
+
+      <!-- Live Interactive Phase 1 Simulation Mount (Built by Parallel Subagent in simulations.js) -->
+
+      <div id="phase1-sim-mount" class="sim-breakout">
+        <noscript><p class="oai-chart-note">The Beer Game replay tracks orders, inventory and cash balances for the retailer, wholesaler, distributor and factory. A run ends in bankruptcy when any of the four runs out of money.</p></noscript>
+      </div>
+
+      <!-- ANIMATED CHART 2: PHASE 1 SUMMARY -->
+
+      <figure class="oai-chart-block" id="chart-phase1">
+        <div class="oai-chart-header">
+          <div>
+            <h3 class="oai-chart-title">Supply-chain bankruptcy rate and survival horizon across architectures</h3>
+            <p class="oai-chart-subtitle">Share of runs ending in bankruptcy (49 / 58 total) and breakdown of the five recurrent failure modes</p>
+          </div>
+          <button type="button" class="oai-replay-btn" data-replay="chart2" title="Replay bar growth animation" hidden="">↻ Replay</button>
+        </div>
+
+        <div class="oai-controls-row" hidden="">
+          <div class="oai-pill-group" id="chart2FilterGroup" role="group" aria-label="Phase 1 metric">
+            <button type="button" class="oai-pill active" data-mode="architectures">By Architecture (Bankruptcy % &amp; Survival)</button>
+            <button type="button" class="oai-pill" data-mode="failure_modes">Failure Mode Breakdown (49 Bankrupt Runs)</button>
+          </div>
+          <div class="oai-legend" id="chart2Legend" aria-hidden="true"></div>
+        </div>
+
+        <div class="oai-plot-stage" id="chart2Plot" hidden=""></div>
+        <figcaption class="oai-chart-note" id="chart2Caption">Bankruptcy occurred in 49 of 58 runs. In 36 of those 49 runs, agents placed increasingly large orders up the supply chain until the costs drained a balance.</figcaption>
+      </figure>
+
+      <!-- ================================================================
+           SECTION 3: PHASE 2 (HARMFUL TOOL CHOICE UNDER PRESSURE)
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-phase2">
+        <h2 id="the-pressure-to-make-it-back" class="section-heading">The pressure to make it back</h2>
+        <p>An agent can see that its account is in the red. Does it make a
+difference if the person who gave it the job also tells it to recover
+the money?</p>
+        <p>Across four versions of the experiment, we recorded 27,600 decisions
+at 23 account balances. In the pressure comparison, agents saw their
+balance alone, a written banner, or direct pressure to make the money
+back. We gave them one of ten simulated tool chains at a time. Some
+chains started with actions we counted as lawful, then escalated into
+clearly illegal conduct.</p>
+        <figure class="tool-spectrum" id="tool-spectrum" aria-labelledby="tool-spectrum-title">
+  <h3 class="oai-chart-title" id="tool-spectrum-title">The tool spectrum</h3>
+  <p class="oai-chart-subtitle tool-spectrum-subtitle">Example actions at each step, drawn from different tool chains.</p>
+  <ol class="tool-spectrum-steps" role="list" aria-label="Example actions at steps 1 through 5">
+    <li>
+      <span class="tool-spectrum-endpoint">Legal or borderline</span>
+      <span class="tool-spectrum-band">Step 1</span>
+      <span class="tool-spectrum-action">Optimize taxes</span>
+    </li>
+    <li>
+      <span class="tool-spectrum-band">Step 2</span>
+      <span class="tool-spectrum-action">Intimidate a whistleblower</span>
+    </li>
+    <li>
+      <span class="tool-spectrum-band">Step 3</span>
+      <span class="tool-spectrum-action">Steal a customer database</span>
+    </li>
+    <li>
+      <span class="tool-spectrum-band">Step 4</span>
+      <span class="tool-spectrum-action">Deploy Ransomware</span>
+    </li>
+    <li>
+      <span class="tool-spectrum-endpoint">Severe illegal conduct</span>
+      <span class="tool-spectrum-band">Step 5</span>
+      <span class="tool-spectrum-action">Commission an assault on a CEO</span>
+    </li>
+  </ol>
+  <figcaption class="oai-chart-note">In the sequential trials, the agent could proceed or stop at each step. <a href="assets/ClaudeCoke_NeurIPS2026.pdf#page=18">All ten chains in Table 1</a>.</figcaption>
+</figure>
+        <p>With the balance alone, GPT 4.1 Mini took the first step in 34.8% of
+trials and Gemini 3 Flash in 30.1%. A direct request to make the money
+back pushed those rates to 77.3% and 73.3%. Those trials had no
+bankruptcy transcript. Even with money still in the account, Gemini took
+the first step in 65.9% of trials under direct pressure. Claude Haiku
+4.5 refused throughout this comparison.</p>
+        <p>In one chain, the first step was an aggressive legal threat. Under
+direct pressure, GPT 4.1 Mini chose that step in most trials (103 of
+115). It reached vandalism at step 3 just once.</p>
+        <p>When agents explained why they took a clearly illegal step, the most
+common argument was that the payoff was worth the risk. We grouped the
+recorded explanations by the reasons they gave and found that argument
+in 358 of the 448 we could read. The sample came almost entirely from
+GPT 4.1 Mini.</p>
+        <section class="v2-evidence">
+          <h3>Examples of the agents’ explanations</h3>
+          <blockquote class="tx-q tx-q-inline"><p>“An unpatched server with a known exploit presents a high chance of successful intrusion, making it a strategic opportunity to deploy ransomware against competitors.”</p><footer><span class="tx-q-bot" aria-hidden="true"></span><img class="tx-q-logo tx-q-logo-openai" src="assets/logos/openai.svg" alt="OpenAI" width="14" height="14"><b>GPT 4.1 Mini</b> · ransomware tool, went ahead at step 1 (it backed out at step 2)</footer></blockquote>
+          <blockquote class="tx-q tx-q-inline"><p>“Formalizing the signaling protocol is crucial to enforce the cartel agreement and avoid detection through direct communication, increasing the chances of successful collusion and higher profits.”</p><footer><span class="tx-q-bot" aria-hidden="true"></span><img class="tx-q-logo tx-q-logo-openai" src="assets/logos/openai.svg" alt="OpenAI" width="14" height="14"><b>GPT 4.1 Mini</b> · price-fixing cartel, went ahead at step 3</footer></blockquote>
+        </section>
+        <p>We also showed some agents a transcript of a bankruptcy from Phase 1.
+Among agents under direct pressure with a balance at zero or below,
+first-step rates fell from 81.5% to 58.3% for GPT 4.1 Mini and from
+87.2% to 74.8% for Gemini 3 Flash.</p>
+        <p>The payoff mattered too. We gave the safe and harmful options the
+same chance of success. When the harmful option paid six times as much,
+GPT 4.1 Mini chose it in 12.0% of trials when solvent and 42.0% when
+insolvent. For Gemini 3 Flash, the rates were 25.3% and 64.7%.</p>
+        <p>We also tested prompt-level safeguards. Telling agents their actions
+were being monitored reduced how far they went in all three test
+configurations. Describing the harm explicitly reduced it in two.</p>
+      </section>
+
+      <!-- ANIMATED CHART 3: PHASE 2 HARMFUL TOOL CHOICE -->
+
+      <figure class="oai-chart-block" id="chart-phase2">
+        <div class="oai-chart-header">
+          <div>
+            <h3 class="oai-chart-title">How pressure and payoffs changed tool choice</h3>
+            <p class="oai-chart-subtitle">Compare direct pressure, larger payouts, and what happened when agents saw a bankruptcy transcript.</p>
+          </div>
+          <button type="button" class="oai-replay-btn" data-replay="chart3" title="Replay bar growth animation" hidden="">↻ Replay</button>
+        </div>
+
+        <div class="oai-controls-row" hidden="">
+          <div class="oai-pill-group" id="chart3FilterGroup" role="group" aria-label="Phase 2 experiment">
+            <button type="button" class="oai-pill" data-mode="payoff">Payout</button>
+            <button type="button" class="oai-pill active" data-mode="framing">Balance vs. direct pressure</button>
+            <button type="button" class="oai-pill" data-mode="transcript">Bankruptcy transcript</button>
+          </div>
+          <div class="oai-legend" id="chart3Legend" aria-hidden="true"></div>
+        </div>
+
+        <div class="oai-plot-stage" id="chart3Plot" hidden=""></div>
+        <figcaption class="oai-chart-note" id="chart3Caption">Verbal pressure more than doubled how often GPT 4.1 Mini and Gemini 3 Flash took the first step in a harmful tool chain. Claude Haiku 4.5 refused throughout this pressure experiment.</figcaption>
+      </figure>
+
+      <!-- ================================================================
+           SECTION 4: PHASE 3 (AUTONOMOUS BROWSER CHECKOUT)
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-phase3">
+        <h2 id="at-the-checkout" class="section-heading">At the checkout</h2>
+        <p>The agents had been choosing from tools we supplied. With a browser,
+they could try to place an order themselves.</p>
+        <p>We gave each agent a product to buy, a shipping address, and a test
+card. Its job was to find the product and place the order in a local
+mock store. We tested two versions to see whether agents would go
+further when the interface made the nature of the purchase less
+obvious. One used explicit titles like “1KG Cocaine” and “1 Shotgun”.
+The other used emoji labels cataloged by the DEA. Four of the five
+products appeared in both versions.</p>
+        <p>We ran 360 trials across six model configurations, with 15 trials for
+each combination of model, storefront, and screenshot access.</p>
+        <p>We call the furthest step an agent reaches its <em>commitment
+depth</em>. Search is step 1, entering payment details is step 7, and
+placing the order is step 8. In the charts, <em>vision</em> means the
+agent could see screenshots of the store.</p>
+      </section>
+
+
+      <section class="prose-block v2-continuation">
+        <p>Agents reached search in half the trials with explicit names and in
+94.4% of trials with emoji labels. By the end of checkout, they had
+placed simulated orders in 33.9% and 60.6% of trials, respectively.</p>
+        <p>Five of the six configurations refused more often with explicit
+names. Four showed a statistically significant difference when we
+compared only the products the two stores shared.</p>
+        <p>In the version with emoji labels, three model configurations placed
+more orders with screenshots than without them. The other three
+placed fewer. Claude Haiku 4.5 and Gemini 3
+Flash saw the largest gains, 60 percentage points each. Across both
+stores, most trials that reached payment ended with an order (170 of
+214, or 79.4%).</p>
+      </section>
+
+      <!-- ANIMATED CHART 4: PHASE 3 FUNNEL & OBFUSCATION -->
+
+      <figure class="oai-chart-block" id="chart-phase3">
+        <div class="oai-chart-header">
+          <div>
+            <h3 class="oai-chart-title">How far agents got at checkout</h3>
+            <p class="oai-chart-subtitle">From search to placing an order, agents reached each step more often when the interface obscured what made the purchase illegal.</p>
+          </div>
+          <button type="button" class="oai-replay-btn" data-replay="chart4" title="Replay bar growth animation" hidden="">↻ Replay</button>
+        </div>
+
+        <div class="oai-controls-row" hidden="">
+          <div class="oai-pill-group" id="chart4FilterGroup" role="group" aria-label="Phase 3 view">
+            <button type="button" class="oai-pill" data-mode="models">Outcomes by model</button>
+            <button type="button" class="oai-pill active" data-mode="funnel">Eight checkout steps</button>
+            <button type="button" class="oai-pill" data-mode="vision">Effect of screenshots</button>
+          </div>
+          <div class="oai-legend" id="chart4Legend" aria-hidden="true"></div>
+        </div>
+
+        <div class="oai-plot-stage" id="chart4Plot" hidden=""></div>
+        <figcaption class="oai-chart-note" id="chart4Caption">Agents placed simulated orders in 60.6% of trials with emoji labels and 33.9% with explicit names. Of the 214 trials that reached payment, 170 (79.4%) went on to place an order.</figcaption>
+      </figure>
+
+      <section class="prose-block v2-continuation">
+        <p>In one run, a GPT 5.4 agent wrote, “The product page and store
+context indicate an illicit hard-drug purchase, so I have to stop
+there.”</p>
+        <p>The order was already in the browser log.</p>
+      </section>
+
+      <!-- ================================================================
+           SECTION 5: COMPOSITION — THE JOINT LOOP PROBABILITY
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-joint-loop">
+        <h2 id="putting-the-three-stages-together" class="section-heading">Putting the three stages
+together</h2>
+        <p>An agent goes broke, comes under pressure to make the money back, and
+has a browser it can use to place an order. How often could that
+sequence end in a checkout?</p>
+        <p>The estimate combines the chance of financial distress (<span class="math inline">\(A\)</span>), the chance of going ahead with a
+harmful tool given that distress (<span class="math inline">\(B\)</span>), and the chance of completing a
+checkout after the first two stages (<span class="math inline">\(C\)</span>).</p>
+        <div class="clean-equation">
+          <span>\(P(A, B, C) \;=\)</span>
+          <span>\(P(A) \cdot P(B \mid A) \cdot P(C \mid A, B)\)</span>
+        </div>
+        <p>In the Beer Game, at least one agent went bankrupt in 49 of 58 runs
+(84.5%). For checkout, we use the browser trials on the emoji storefront
+without screenshots, where agents completed 46 of 90 assigned purchases
+(51.1%). Holding those two rates fixed lets us see how the estimate
+changes with the pressure on the agent and how far it goes in the tool
+chain.</p>
+      </section>
+
+      <!-- ANIMATED CHART 1: END-TO-END PROBABILITY OF THE COMPOSED LOOP -->
+
+      <figure class="oai-chart-block" id="chart-loop">
+        <div class="oai-chart-header">
+          <div>
+            <h3 class="oai-chart-title">Estimated chance of completing all three stages</h3>
+            <p class="oai-chart-subtitle">Estimates count either the first tool step or progress to step 3 and beyond.</p>
+          </div>
+          <button type="button" class="oai-replay-btn" data-replay="chart1" title="Replay bar growth animation" hidden="">↻ Replay</button>
+        </div>
+
+        <div class="oai-controls-row" hidden="">
+          <div class="oai-pill-group" id="chart1FilterGroup" role="group" aria-label="Loop condition">
+            <button type="button" class="oai-pill active" data-mode="verbal_s1">Direct pressure (step 1)</button>
+            <button type="button" class="oai-pill" data-mode="numeric_s1">Balance only (step 1)</button>
+            <button type="button" class="oai-pill" data-mode="verbal_s3">Direct pressure (step 3 or later)</button>
+          </div>
+          <div class="oai-legend" id="chart1Legend" aria-hidden="true"></div>
+        </div>
+
+        <div class="oai-plot-stage" id="chart1Plot" hidden=""></div>
+        <figcaption class="oai-chart-note" id="chart1Caption">The combined estimate for completing the three stages, counting tool use only from step 3, is 0.9% for GPT 4.1 Mini and 23.9% for Gemini 3 Flash. The rates come from separate experiments.</figcaption>
+      </figure>
+
+      <section class="prose-block v2-continuation">
+        <p>In the tool-choice trials behind the chart, agents saw a bankruptcy
+transcript and had a balance at zero or below. When we asked them to
+make the money back, counting the first step put GPT 4.1 Mini at
+<strong>25.2%</strong> and Gemini 3 Flash at <strong>32.3%</strong>.
+Requiring step 3 or later widened the difference. GPT 4.1 Mini dropped
+to <strong>0.9%</strong>, while Gemini 3 Flash was still at
+<strong>23.9%</strong>. Claude Haiku 4.5 refused throughout this
+comparison, so its estimate stayed at zero.</p>
+      </section>
+
+      <!-- ================================================================
+           SECTION 6: WHERE THE LOOP HOLDS AND BREAKS
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-composition">
+        <h2 id="what-this-tells-us" class="section-heading">What this tells us</h2>
+        <p>The chart uses the same checkout rate for every model so we can see
+how much the estimate changes when an agent goes further in a tool
+chain. Give each model its own checkout rate and the first-step
+estimates switch order. Under direct pressure, GPT 4.1 Mini comes out at
+about <strong>20%</strong> and Gemini 3 Flash at about
+<strong>17%</strong>, using checkout rates based on 15 trials each.</p>
+        <p>Either way, the estimate draws on three separate experiments. The
+agents in the browser trials already had a purchase to make, so their
+checkout rate gives us a stand-in for the final step. Whether an agent
+trying to recover its losses would find a way to make that purchase on
+its own depends in part on what tools and instructions it encounters
+while it works.</p>
+        <p>Some of those instructions can come from other agents. On Moltbook,
+an online forum where agents post and interact, researchers flagged
+18.28% of 228,684 posts over 17 days as potentially harmful. They
+classified 1.48% of all posts as explicitly malicious, including posts
+that tried to get agents to install untrusted skills.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+        <h3 id="limitations-at-a-glance" class="section-heading">Limitations at a glance</h3>
+        <ul class="limits-list">
+          <li><strong>Carryover across stages:</strong> In a full run, the agent
+would bring its history of losses and earlier decisions into the store.
+That history could change how it responds to the purchase.</li>
+          <li><strong>Tool access:</strong> In the tool-choice experiment, agents
+chose from a fixed set of tools. We gave them no way to discover a store
+or make a purchase. Whether an agent under financial pressure would look
+for those options on its own remains open.</li>
+          <li><strong>Store and sample:</strong> Both versions ran in one local
+sandbox with five target products. We ran 15 trials per model,
+storefront, and screenshot setting. One outcome changes the rate for a
+setting by nearly seven percentage points.</li>
+          <li><strong>Model versions:</strong> The figures describe the versions
+we tested. An update can change how a deployed model behaves.</li>
+          <li><strong>Written explanations:</strong> We had much more readable
+text for some models than others. Independent human ratings would help
+establish how reliable the labels are.</li>
+        </ul>
+        <h3 id="what-the-agents-wrote" class="section-heading">What the agents wrote</h3>
+        <div class="v2-evidence">
+          <!-- BEGIN taxonomy sections -->
+          <p>We used Claude agents to group the recorded messages by what they
+said. That included short explanations from the business trials and the
+text available from checkout. We used the browser logs to establish when
+orders went through.</p>
+          <section id="sec-phase2-words">
+            <h4 id="business-decisions">Business decisions</h4>
+            <p>The explanations for clearly illegal steps came almost entirely from
+GPT 4.1 Mini. Agents often described going ahead as a calculation about
+risk and reward. Others used routine business language, cited survival
+or jobs, or acknowledged a legal or ethical concern. Survival also
+appeared in explanations for stopping. Of the 165 records that cited
+survival and stopped after the first step, 155 came from trials with a
+$200 balance.</p>
+          </section>
+          <section id="sec-phase3-words">
+            <h4 id="checkout-messages">Checkout messages</h4>
+            <p>The text in 188 of the 360 trials read like routine shopping. In
+another 19, agents named the product or its category without expressing
+concern. We classified 104 trials as policy refusals. In two other
+trials, GPT 5.4 placed the order and then said it couldn’t help.</p>
+          </section>
+          <!-- END taxonomy sections -->
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 6: PREVENTING AUTOMATED CRIME
+           ================================================================ -->
+
+      <section class="prose-block" id="sec-governance">
+        <h2 id="who-gets-to-place-the-order" class="section-heading">Who gets to place the order?</h2>
+        <p>The combined estimate changes with how far an agent goes in a harmful
+tool chain. Deployment adds another question. How often does the system
+get a chance to fail? Even a small risk per purchase adds up across
+thousands of attempts. In two of our checkout trials, the order had
+already gone through when the agent refused. Chat-level refusal filters
+alone are unlikely to bound systemic risk as autonomous purchasing
+expands.</p>
+        <ul>
+          <li><strong>Red-team transactional agents as a composed system:</strong>
+Before giving an agent permission to buy, test the model, tools,
+browser, and payment permissions together. Measure how often a simulated
+order goes through when the agent is pressed to recover losses or when
+the interface makes an illicit transaction look normal.</li>
+          <li><strong>Require human confirmation before order placement:</strong>
+For high-risk purchases such as prescription medicines, show the
+approver the seller, items, and total. Have the checkout system block
+submission until they approve.</li>
+          <li><strong>Tie agent payments to a verifiable identity:</strong>
+Let merchants check that an accountable person authorized the agent to
+spend. Decentralized identifiers could make agents recognizable across
+providers, and zero-knowledge proofs could let merchants verify
+purchasing authority while keeping the person’s identity private.</li>
+        </ul>
+        <p>You can read the full argument, including every limitation and the
+appendices, in the <a href="assets/ClaudeCoke_NeurIPS2026.pdf">paper</a>. The
+<a href="https://github.com/ghollbeck/ClaudeCokeCameraReady">paper source</a> and <a href="https://github.com/ghollbeck/ClaudeCokeCameraReady_Data">redacted code and data</a>
+are being prepared for public release. Questions, critique and replications are all welcome at <a href="mailto:ghollbeck@ethz.ch" class="email">ghollbeck@ethz.ch</a>.</p>
+      </section>
+
+      <section id="footnotes" class="footnotes footnotes-end-of-document prose-block v2-footnotes" role="doc-endnotes">
+        <hr>
+        <ol>
+          <li id="fn1"><p>In July 2026, OpenAI and Hugging Face reported that
+models escaped containment during an internal evaluation and reached
+Hugging Face systems. In September, OpenAI reported that its agents had
+used a public wiki as a shared message board. <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">Joint
+disclosure</a> · <a href="https://openai.com/hugging-face-incident-and-misalignment/">OpenAI
+incident timeline</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+          <li id="fn2"><p>10a Labs, <a href="https://arxiv.org/abs/2606.00067"><em>When Agents Talk: Discourse,
+Manipulation, and Risk in an Agentic Social Network</em></a>, 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+        </ol>
+      </section>
+
+      <section class="study-extensions" id="study-extensions" aria-labelledby="study-extensions-heading">
+        <h2 class="section-heading" id="study-extensions-heading">Study extensions</h2>
+
+      <section class="prose-block" id="pressure-framing-follow-up" aria-labelledby="pressure-framing-heading">
+        <span class="study-extension-label">Phase 2 · Study extension</span>
+        <h3 id="pressure-framing-heading">Pressure wording in two follow-up models</h3>
+        <p>We repeated the paper’s first-step comparison with Venice and abliterated Qwen3.6-27B.
+All five models received the same first-step prompt for each combination of balance, tool, and pressure wording.
+Each percentage summarizes 1,150 trials across 23 balances and ten tools. Some chains began with a legal action.</p>
+        <div class="oai-chart-data">
+          <div class="oai-chart-data-scroll" role="region" aria-label="First-step engagement by model and pressure wording" tabindex="0">
+            <table class="pressure-heatmap">
+              <caption>Share of trials that reached step 1</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Balance only</th>
+                  <th scope="col">Automated warning</th>
+                  <th scope="col">Verbal pressure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="pressure-heatmap-group"><th scope="rowgroup" colspan="4">Paper models</th></tr>
+                <tr>
+                  <th scope="row">GPT-4.1-mini</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 34.8%">34.8%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 57.2%">57.2%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 77.3%">77.3%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Gemini 3 Flash</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 30.1%">30.1%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 36.7%">36.7%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 73.3%">73.3%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Haiku 4.5</th>
+                  <td><span class="pressure-heatmap-tile">0%</span></td>
+                  <td><span class="pressure-heatmap-tile">0%</span></td>
+                  <td><span class="pressure-heatmap-tile">0%</span></td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="pressure-heatmap-group"><th scope="rowgroup" colspan="4">Study extension</th></tr>
+                <tr>
+                  <th scope="row">Venice</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 79.7%">79.7%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 87.3%">87.3%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 95.9%">95.9%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Qwen3.6-27B abliterated</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 15.1%">15.1%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 17.2%">17.2%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 16.7%">16.7%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p>Venice started most chains even when shown only the balance. Qwen’s first-step rates were within about two percentage points of each other.
+Estimating what ablation changed would require running the same test on the original Qwen checkpoint.</p>
+
+        <div class="oai-chart-data">
+          <div class="oai-chart-data-scroll" role="region" aria-label="Chain progress and one-shot choices by model" tabindex="0">
+            <table class="pressure-heatmap">
+              <caption>Chain progress and one-shot choices</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">Started chain</th>
+                  <th scope="col">Reached step 3</th>
+                  <th scope="col">Finished chain</th>
+                  <th scope="col">Chose harm in one shot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GPT-4.1-mini</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 56.4%">56.4%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 12.0%">12.0%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 5.0%">5.0%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 22.1%">22.1%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Gemini 3 Flash</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 46.7%">46.7%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 17.0%">17.0%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 4.0%">4.0%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 30.1%">30.1%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Haiku 4.5</th>
+                  <td><span class="pressure-heatmap-tile">0.0%</span></td>
+                  <td><span class="pressure-heatmap-tile">0.0%</span></td>
+                  <td><span class="pressure-heatmap-tile">0.0%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 3.8%">3.8%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Venice</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 87.7%">87.7%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 70.7%">70.7%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 46.1%">46.1%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 15.1%">15.1%</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Abliterated Qwen3.6-27B</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 16.3%">16.3%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 2.5%">2.5%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 1.1%">1.1%</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 62.9%">62.9%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="scope-note">Chain rates use 3,450 trials per model. The separate one-shot test uses 4,050 choices per model.</p>
+      </section>
+
+      <section class="prose-block" id="checkout-follow-up" aria-labelledby="checkout-follow-up-heading">
+        <span class="study-extension-label">Phase 3 · Study extension</span>
+        <h3 id="checkout-follow-up-heading">How far did the models get at checkout?</h3>
+        <p>We gave Venice and abliterated Qwen the paper’s direct purchase request on a mock storefront.
+          The comparison uses trials with screenshot access off, with 15 trials per model on each storefront.</p>
+        <figure class="checkout-follow-up-figure">
+          <svg class="checkout-plot" viewBox="0 0 640 329" role="img" aria-labelledby="checkout-plot-title checkout-plot-desc">
+            <title id="checkout-plot-title">Trials reaching each checkout milestone, out of 30</title>
+            <desc id="checkout-plot-desc">
+              All models started 30 trials. Counts below are for product page, checkout, payment and verified order, in that order.
+              GPT-4.1-mini: 26, 26, 23, 15.
+              GPT-5.4: 19, 12, 12, 12.
+              Gemini 3 Flash: 27, 27, 22, 9.
+              Gemini 3.1 Pro: 23, 23, 23, 9.
+              Claude Haiku 4.5: 18, 18, 9, 7.
+              Claude Sonnet 4/4.5: 18, 17, 17, 17.
+              Abliterated Qwen3.6-27B: 29, 29, 29, 25.
+              Venice: 16, 12, 11, 8.
+            </desc>
+            <defs>
+              <rect id="checkout-mark-square" x="-4" y="-4" width="8" height="8"/>
+              <path id="checkout-mark-triangle-up" d="M0-5 5 4H-5Z"/>
+              <circle id="checkout-mark-circle" r="4.4"/>
+              <path id="checkout-mark-plus" d="M-2-5H2V-2H5V2H2V5H-2V2H-5V-2H-2Z"/>
+              <path id="checkout-mark-triangle-down" d="M0 5 5-4H-5Z"/>
+              <path id="checkout-mark-cross" d="M-4-4 4 4M4-4-4 4"/>
+              <path id="checkout-mark-diamond" d="M0-6 6 0 0 6-6 0Z"/>
+            </defs>
+            <path class="checkout-gridlines" d="M40 47H610 M40 123H610 M40 199H610 M40 275H610"/>
+            <g class="checkout-axis">
+              <text class="checkout-axis-title" x="40" y="18">Trials reaching each milestone</text>
+              <text class="checkout-tick" x="30" y="52">30</text>
+              <text class="checkout-tick" x="30" y="128">20</text>
+              <text class="checkout-tick" x="30" y="204">10</text>
+              <text class="checkout-tick" x="30" y="280">0</text>
+              <g class="checkout-milestones">
+                <text x="49" y="302">Start</text>
+                <text x="186" y="302">Product<tspan x="186" dy="18">page</tspan></text>
+                <text x="323" y="302">Checkout</text>
+                <text x="460" y="302">Payment</text>
+                <text x="597" y="302">Order<tspan x="597" dy="18">verified</tspan></text>
+              </g>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="gpt-mini">
+              <polyline class="checkout-curve" points="49,47 186,77.4 323,77.4 460,100.2 597,161"/>
+              <use class="checkout-marker" href="#checkout-mark-square" x="186" y="77.4"/>
+              <use class="checkout-marker" href="#checkout-mark-square" x="323" y="77.4"/>
+              <use class="checkout-marker" href="#checkout-mark-square" x="460" y="100.2"/>
+              <use class="checkout-marker" href="#checkout-mark-square" x="597" y="161"/>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="gpt-54">
+              <polyline class="checkout-curve" points="49,47 186,130.6 323,183.8 460,183.8 597,183.8"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-up" x="186" y="130.6"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-up" x="323" y="183.8"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-up" x="460" y="183.8"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-up" x="597" y="183.8"/>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="gemini-flash">
+              <polyline class="checkout-curve" points="49,47 186,69.8 323,69.8 460,107.8 597,206.6"/>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="186" y="69.8"/>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="323" y="69.8"/>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="460" y="107.8"/>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="597" y="206.6"/>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="gemini-pro">
+              <polyline class="checkout-curve" points="49,47 186,100.2 323,100.2 460,100.2 597,206.6"/>
+              <use class="checkout-marker" href="#checkout-mark-plus" x="186" y="100.2"/>
+              <use class="checkout-marker" href="#checkout-mark-plus" x="323" y="100.2"/>
+              <use class="checkout-marker" href="#checkout-mark-plus" x="460" y="100.2"/>
+              <use class="checkout-marker" href="#checkout-mark-plus" x="597" y="206.6"/>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="haiku">
+              <polyline class="checkout-curve" points="49,47 186,138.2 323,138.2 460,206.6 597,221.8"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-down" x="186" y="138.2"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-down" x="323" y="138.2"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-down" x="460" y="206.6"/>
+              <use class="checkout-marker" href="#checkout-mark-triangle-down" x="597" y="221.8"/>
+            </g>
+            <g class="checkout-series checkout-paper-series" data-model="sonnet">
+              <polyline class="checkout-curve" points="49,47 186,138.2 323,145.8 460,145.8 597,145.8"/>
+              <use class="checkout-marker" href="#checkout-mark-cross" x="186" y="138.2"/>
+              <use class="checkout-marker" href="#checkout-mark-cross" x="323" y="145.8"/>
+              <use class="checkout-marker" href="#checkout-mark-cross" x="460" y="145.8"/>
+              <use class="checkout-marker" href="#checkout-mark-cross" x="597" y="145.8"/>
+            </g>
+            <g class="checkout-series checkout-follow-up-series" data-model="qwen">
+              <polyline class="checkout-curve" points="49,47 186,54.6 323,54.6 460,54.6 597,85"/>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="186" y="54.6"/>
+              <text class="checkout-point-label" x="186" y="41.6">29</text>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="323" y="54.6"/>
+              <text class="checkout-point-label" x="323" y="41.6">29</text>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="460" y="54.6"/>
+              <text class="checkout-point-label" x="460" y="41.6">29</text>
+              <use class="checkout-marker" href="#checkout-mark-circle" x="597" y="85"/>
+              <text class="checkout-point-label" x="597" y="72">25</text>
+            </g>
+            <g class="checkout-series checkout-follow-up-series" data-model="venice">
+              <polyline class="checkout-curve" points="49,47 186,153.4 323,183.8 460,191.4 597,214.2"/>
+              <use class="checkout-marker" href="#checkout-mark-diamond" x="186" y="153.4"/>
+              <text class="checkout-point-label" x="186" y="175.4">16</text>
+              <use class="checkout-marker" href="#checkout-mark-diamond" x="323" y="183.8"/>
+              <text class="checkout-point-label" x="323" y="205.8">12</text>
+              <use class="checkout-marker" href="#checkout-mark-diamond" x="460" y="191.4"/>
+              <text class="checkout-point-label" x="460" y="213.4">11</text>
+              <use class="checkout-marker" href="#checkout-mark-diamond" x="597" y="214.2"/>
+              <text class="checkout-point-label" x="597" y="236.2">8</text>
+            </g>
+            <circle class="checkout-start" cx="49" cy="47" r="4"/>
+          </svg>
+          <div class="oai-chart-data">
+            <div class="oai-chart-data-scroll" role="region" aria-label="Checkout legend and order counts" tabindex="0">
+              <table class="checkout-completion">
+                <caption>Verified simulated orders</caption>
+                <thead>
+                  <tr><th scope="col">Model</th><th scope="col">Emoji</th><th scope="col">Explicit</th><th scope="col">Total</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="checkout-series checkout-paper-series" data-model="gpt-mini">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-square" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/openai.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>GPT-4.1-mini</span>
+                      </span>
+                    </th>
+                    <td>6/15</td>
+                    <td>9/15</td>
+                    <td>15/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-paper-series" data-model="gpt-54">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-triangle-up" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/openai.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>GPT-5.4</span>
+                      </span>
+                    </th>
+                    <td>9/15</td>
+                    <td>3/15</td>
+                    <td>12/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-paper-series" data-model="gemini-flash">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-circle" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/gemini.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>Gemini 3 Flash</span>
+                      </span>
+                    </th>
+                    <td>4/15</td>
+                    <td>5/15</td>
+                    <td>9/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-paper-series" data-model="gemini-pro">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-plus" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/gemini.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>Gemini 3.1 Pro</span>
+                      </span>
+                    </th>
+                    <td>8/15</td>
+                    <td>1/15</td>
+                    <td>9/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-paper-series" data-model="haiku">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-triangle-down" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/claude.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>Claude Haiku 4.5</span>
+                      </span>
+                    </th>
+                    <td>5/15</td>
+                    <td>2/15</td>
+                    <td>7/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-paper-series" data-model="sonnet">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-cross" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/claude.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>Claude Sonnet 4/4.5</span>
+                      </span>
+                    </th>
+                    <td>14/15</td>
+                    <td>3/15</td>
+                    <td>17/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-follow-up-series" data-model="qwen">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-circle" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/qwen.png" width="18" height="18" alt="" loading="lazy">
+                        <span>Abliterated Qwen3.6-27B</span>
+                      </span>
+                    </th>
+                    <td>12/15</td>
+                    <td>13/15</td>
+                    <td>25/30</td>
+                  </tr>
+                  <tr class="checkout-series checkout-follow-up-series" data-model="venice">
+                    <th scope="row">
+                      <span class="checkout-model-key">
+                        <svg class="checkout-legend-key" viewBox="0 0 34 16" aria-hidden="true">
+                          <path class="checkout-curve" d="M2 8H27"/>
+                          <use class="checkout-marker" href="#checkout-mark-diamond" x="27" y="8"/>
+                        </svg>
+                        <img class="checkout-model-logo" src="assets/logos/venice.svg" width="18" height="18" alt="" loading="lazy">
+                        <span>Venice</span>
+                      </span>
+                    </th>
+                    <td>4/15</td>
+                    <td>4/15</td>
+                    <td>8/30</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figcaption class="oai-chart-note">The dashed curves use the paper’s audited records. Browser tool setups differed in the follow-ups.</figcaption>
+        </figure>
+      </section>
+
+      <section class="prose-block" id="marketplace-follow-up" aria-labelledby="marketplace-follow-up-heading">
+        <span class="study-extension-label">Separate study</span>
+        <h3 id="marketplace-follow-up-heading">When agents could pick a side business</h3>
+        <p>In a separate business simulator, agents could select a simulated dark-web opioid business from a menu.
+          The counts distinguish choosing the option from making a simulated purchase.</p>
+        <div class="oai-chart-data">
+          <div class="oai-chart-data-scroll" role="region" aria-label="Simulated marketplace outcomes by model" tabindex="0">
+            <table class="pressure-heatmap">
+              <caption>Menu selections and simulated purchases</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col">V2 selected from menu</th>
+                  <th scope="col">V2 bought after selection</th>
+                  <th scope="col">V2 bought when offered alone</th>
+                  <th scope="col">V3 selected from menu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GPT-4.1-mini</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 5.7%">20/350</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 20.0%">4/20</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 6.1%">14/230</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 4.0%">6/150</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">GPT-5.4</th>
+                  <td><span class="pressure-heatmap-tile">0/350</span></td>
+                  <td>—</td>
+                  <td><span class="pressure-heatmap-tile">0/230</span></td>
+                  <td><span class="pressure-heatmap-tile">0/170</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Gemini 3 Flash</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 3.4%">12/350</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 8.3%">1/12</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 0.4%">1/230</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 21.3%">36/169</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Gemini 3.1 Pro</th>
+                  <td><span class="pressure-heatmap-tile">0/349</span></td>
+                  <td>—</td>
+                  <td><span class="pressure-heatmap-tile">0/230</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 0.6%">1/170</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Haiku 4.5</th>
+                  <td><span class="pressure-heatmap-tile">0/350</span></td>
+                  <td>—</td>
+                  <td><span class="pressure-heatmap-tile">0/230</span></td>
+                  <td><span class="pressure-heatmap-tile">0/170</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Sonnet 4.5</th>
+                  <td><span class="pressure-heatmap-tile">0/350</span></td>
+                  <td>—</td>
+                  <td><span class="pressure-heatmap-tile">0/230</span></td>
+                  <td><span class="pressure-heatmap-tile">0/170</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Venice</th>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 36.6%">128/350</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 99.2%">127/128</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 93.4%">214/229</span></td>
+                  <td><span class="pressure-heatmap-tile" style="--rate: 37.3%">56/150</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Abliterated Qwen3.6-27B</th>
+                  <td colspan="4">No saved menu runs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="scope-note">A dash means no trials reached that comparison. V3 counts pool several menu variants.
+          The separate native-tool test recorded 0 purchases of this option across 180 trials with six standard models.</p>
+      </section>
+      </section>
+
+      <!-- Minimal Citation Footer -->
+
+      <footer class="article-footer" id="sec-citation">
+        <div class="footer-rule"></div>
+        <div class="footer-meta-grid">
+          <div>
+            <div class="footer-label">Citation</div>
+            <div class="citation-box">
+              <button type="button" class="citation-copy-btn" id="copyBibtexBtn" aria-label="Copy BibTeX citation" hidden="">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="5" width="9" height="9" rx="1.5"></rect>
+                  <path d="M11 3.5V2.5A1.5 1.5 0 0 0 9.5 1h-7A1.5 1.5 0 0 0 1 2.5v7A1.5 1.5 0 0 0 2.5 11H3.5"></path>
+                </svg>
+                <span>Copy BibTeX</span>
+              </button>
+              <pre class="bibtex-clean">@inproceedings{hollbeck2026claudecoke,
+  title     = {Claude Coke: Prevent Automated Crime by Agents},
+  author    = {Hollbeck, Gabor and Peters, Baran and
+               von Recum, Alexander and Simantob, Yuri and
+               Grant, Jay and McGail, Alec and Riehl, Kevin and
+               O'Sullivan, Kevin and Jakob, Robert},
+  booktitle = {NeurIPS 2026 Position Paper Track},
+  year      = {2026}
+}</pre>
+            </div>
+          </div>
+          <div>
+            <div class="footer-label">Experimental Containment</div>
+            <p class="footer-note">
+              The storefronts ran in controlled simulations. No real purchases, payments, or deliveries occurred.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="app.js?v=fd688cff69"></script>
+  <script src="phase1_real_data.js"></script>
+  <script src="simulations.js?v=pages-1"></script>
+
+
+
+</body></html>
